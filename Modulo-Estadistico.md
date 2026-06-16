@@ -12,11 +12,11 @@ Para limpiar el ruido del chat antes de procesar las métricas de palabras, se e
 
 ## 🔣 Unificación Unicode de Emojis (WBS 2.2.2)
 Debido a que consideramos que podrían provocar desvíos estadísticos, se tuvo en cuenta los modificadores de tono de piel en Unicode (escala Fitzpatrick, rangos `\U0001f3fb` a `\U0001f3ff`) para realizar una unificación.
-* El método `obtener_top_emojis` usa `emoji.emoji_list(texto)` para extraer todos los caracteres gráficos.
+* La función `obtener_top_emojis` usa `emoji.emoji_list(texto)` para extraer todos los caracteres gráficos.
 *  y se aplica `re.sub(r'[\U0001f3fb-\U0001f3ff]', '', e["emoji"])` para remover los modificadores de piel, unificando todas las variantes a su emoji base con tono neutro (amarillo) antes del conteo con `Counter`.
 
 ## 📈 Optimización de Distribución por Horas (WBS 2.2.3)
-Para la funcionalidad del gráfico de densidad horaria del frontend sin que el rendimiento del servidor se vea afectado, el método `hour_buckets` evita agrupamientos pesados usando un **vector estático indexado**:
+Para la funcionalidad del gráfico de densidad horaria del frontend sin que el rendimiento del servidor se vea afectado, la función `hour_buckets` evita agrupamientos pesados usando un **vector estático indexado**:
 ```python
 buckets = [0] * 24
 ```
