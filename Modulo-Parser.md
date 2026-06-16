@@ -13,7 +13,7 @@ El sistema evalúa secuencialmente cada línea del chat utilizando cuatro patron
 
 ## ↩️ Gestión de Mensajes Multilínea
 
-Para procesar textos largos con saltos de línea (`\n`) sin romper la estructura de datos, el método `process_chat` implementa una máquina de estados:
+Para procesar textos largos con saltos de línea (`\n`) sin romper la estructura de datos, la función `process_chat` implementa una máquina de estados:
 * Si la línea **coincide** con una expresión regular, guarda el mensaje anterior e inicializa uno nuevo dividiendo el string por el token `: `. Si no encuentra el token, asigna el usuario `"Sistema"`.
 * Si la línea **no coincide**, el algoritmo detecta que es la continuación de un texto largo y concatena el string de forma limpia al campo `"message"` del mensaje actual (`current_message["message"] += " " + line.strip()`).
 
